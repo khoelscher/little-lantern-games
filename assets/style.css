@@ -1,0 +1,140 @@
+/* Little Lantern Games. Everything is served from this folder: no outside
+   fonts, scripts, analytics or cookies. */
+
+@font-face {
+  font-family: "Grandstander";
+  src: url("fonts/grandstander-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --dusk: #3f4066;
+  --paving: #48486a;
+  --paper: #f7efdf;
+  --paper-shade: #e6d6ba;
+  --ink: #3e2b22;
+  --ribbon: #a24c55;
+  --lamplight: #f2ce7e;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background-color: var(--dusk);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 "Atkinson Hyperlegible", Verdana, sans-serif;
+}
+
+h1, h2 {
+  margin: 0;
+  font-family: "Grandstander", "Trebuchet MS", sans-serif;
+  font-weight: 800;
+  line-height: 1.12;
+}
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.5rem; }
+h3 { margin: 0; font-size: 1.125rem; line-height: 1.35; }
+
+p, ol, ul { margin: 0.625rem 0 0; }
+ol, ul { padding-left: 1.4rem; }
+li { margin-top: 0.3rem; }
+
+a { color: var(--ribbon); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ribbon); outline-offset: 3px; }
+
+/* The top of every page */
+.top {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+.top a { color: var(--paper); }
+.top :focus-visible, .home :focus-visible, .foot :focus-visible { outline-color: var(--lamplight); }
+.brand {
+  display: inline-block;
+  padding: 0.25rem 0;
+  font-family: "Grandstander", "Trebuchet MS", sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 3.75rem;
+  text-decoration: none;
+}
+.brand img { width: 38px; height: 58px; margin-right: 0.75rem; vertical-align: middle; }
+.nav { margin: 0; }
+.nav a { display: inline-block; margin-right: 1.25rem; padding: 0.55rem 0; }
+.nav [aria-current] { color: var(--lamplight); text-decoration: none; }
+
+/* Cream paper with a pixel edge, like the notes in the game */
+.paper {
+  border: 16px solid var(--ink);
+  border-image: url("paper.svg") 4 fill / 16px stretch;
+  padding: 0.75rem 0.5rem 1.25rem;
+}
+.paper > :first-child { margin-top: 0; }
+.page { max-width: 48rem; margin: 0 auto; padding: 0 0.75rem; }
+.page p, .page li { max-width: 62ch; }
+.page h2 { margin-top: 2.5rem; }
+.page h3 { margin-top: 1.5rem; }
+.quiet { color: #664a3b; }
+
+.address {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1.1875rem;
+  overflow-wrap: anywhere;
+}
+
+/* Home */
+.street { background-color: var(--paving); }
+.home { background-color: var(--dusk); color: var(--paper); text-align: center; padding: 2.5rem 1.25rem 0.5rem; }
+.home h1 { font-size: 3.25rem; line-height: 0.98; }
+.home p { max-width: 32rem; margin: 1rem auto 0; font-size: 1.25rem; line-height: 1.45; }
+/* The scene is 176 by 100 art pixels, drawn at 4 to 1; the paving tile carries
+   on to both sides of it. */
+.lane {
+  height: 400px;
+  background:
+    url("lane.svg") center bottom / 704px 400px no-repeat,
+    url("paving.svg") center bottom / 64px 64px repeat-x,
+    var(--dusk);
+}
+.game { padding: 1.5rem 0 0; }
+.links { margin-top: 1.25rem; }
+.links a { display: inline-block; margin-right: 1.5rem; padding: 0.55rem 0; font-weight: 700; }
+
+.foot {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2.5rem;
+  color: var(--paper);
+  font-size: 1rem;
+}
+.foot a { color: var(--paper); overflow-wrap: anywhere; }
+
+@media (min-width: 44rem) {
+  h1 { font-size: 2.75rem; }
+  .top { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .brand { float: left; }
+  .nav { text-align: right; line-height: 3.75rem; padding: 0.25rem 0; }
+  .nav a { margin: 0 0 0 1.75rem; padding: 0; }
+  .paper { padding: 1.5rem 2rem 2rem; }
+  .home { padding-top: 3.5rem; }
+  .home h1 { font-size: 5rem; }
+}
