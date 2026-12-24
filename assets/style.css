@@ -2,9 +2,9 @@
    fonts, scripts, analytics or cookies. */
 
 @font-face {
-  font-family: "Grandstander";
-  src: url("fonts/grandstander-latin-800-normal.woff2") format("woff2");
-  font-weight: 800;
+  font-family: "Young Serif";
+  src: url("fonts/young-serif-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
@@ -43,8 +43,8 @@ body {
 
 h1, h2 {
   margin: 0;
-  font-family: "Grandstander", "Trebuchet MS", sans-serif;
-  font-weight: 800;
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
   line-height: 1.12;
 }
 h1 { font-size: 2.25rem; }
@@ -70,8 +70,8 @@ a:hover { text-decoration-thickness: 2px; }
 .brand {
   display: inline-block;
   padding: 0.25rem 0;
-  font-family: "Grandstander", "Trebuchet MS", sans-serif;
-  font-weight: 800;
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
   font-size: 1.25rem;
   line-height: 3.75rem;
   text-decoration: none;
@@ -103,9 +103,8 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Home */
 .street { background-color: var(--paving); }
-.home { background-color: var(--dusk); color: var(--paper); text-align: center; padding: 2.5rem 1.25rem 0.5rem; }
+.home { background-color: var(--dusk); color: var(--paper); text-align: center; padding: 2.5rem 1.25rem 1.5rem; }
 .home h1 { font-size: 3.25rem; line-height: 0.98; }
-.home p { max-width: 32rem; margin: 1rem auto 0; font-size: 1.25rem; line-height: 1.45; }
 /* The scene is 176 by 100 art pixels, drawn at 4 to 1; the paving tile carries
    on to both sides of it. */
 .lane {
